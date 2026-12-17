@@ -347,7 +347,12 @@ end
 
 -- Ways to whisper someone: the chat box, or another addon's own box on a whisper to them. Each takes the full
 -- "First Surname" (a first name alone doesn't reach them on Forever). The one you pick is EzAcquaintancesDB.whisperWith.
-local SendTell = (ChatFrameUtil and ChatFrameUtil.SendTell) or ChatFrame_SendTell
+-- "Chat" prints a Blizzard player link to click, never ChatFrameUtil.SendTell from here: opening the chat box from
+-- addon code leaves its active-box state tainted, and the next R (reply) errors on a secret whisperer name in
+-- ChatFrameUtil.GetLastTellTarget (BugSack, 2026-12-16, from EzNotebook doing the same).
+local function SendTell(name)
+    ns.Print(("Click |cffffd100|Hplayer:%s|h[%s]|h|r to whisper them."):format(name, name))
+end
 local function Api(name)
     local api = _G[name]
     return type(api) == "table" and type(api.Whisper) == "function" and api.Whisper or nil

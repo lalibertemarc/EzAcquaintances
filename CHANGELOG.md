@@ -1,5 +1,9 @@
 # EzAcquaintances
 
+## v1.1.4
+
+- **Fixed an error when pressing R to reply** after whispering someone from the book with the "Chat" way. Opening the chat box from the book upset the game's reply-to list. Whispering the "Chat" way now puts their name in chat as a link: click it to whisper them. The EzAccent, EzOOC and EzTongues ways open their own boxes as before.
+
 ## v1.1.3
 
 - **Lighter on memory.** The Guild tab no longer rebuilds the whole roster every time the game updates it (that alone was ~190 KB of throwaway data per update in a 250-member guild), and hovering over strangers or showing their tooltip no longer costs anything.
